@@ -16,7 +16,7 @@ class UserModel(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String, nullable=False)
     password_hash: Mapped[str] = mapped_column(String, nullable=False)
-    role: Mapped[str] = mapped_column(String, nullable=False, default="user")
+    role: Mapped[str] = mapped_column(String, nullable=False, default="employee")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     email_verified_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
@@ -71,7 +71,7 @@ class UserRepository:
         return {"password_hash": model.password_hash}
 
     async def create(
-        self, id: UUID, email: str, password_hash: str, role: str = "user"
+        self, id: UUID, email: str, password_hash: str, role: str = "employee"
     ) -> User:
         now = datetime.utcnow()
         model = UserModel(

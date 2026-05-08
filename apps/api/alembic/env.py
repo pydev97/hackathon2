@@ -10,6 +10,9 @@ from src.infrastructure.db import Base
 # Import models để Alembic detect
 from src.infrastructure.repositories.user_repository import UserModel  # noqa
 from src.infrastructure.repositories.refresh_token_repository import RefreshTokenModel  # noqa
+from src.infrastructure.repositories.menu_repository import MenuModel, MenuItemModel  # noqa
+from src.infrastructure.repositories.order_repository import OrderModel, OrderItemModel  # noqa
+from src.infrastructure.repositories.audit_log_repository import AuditLogModel  # noqa
 
 config = context.config
 settings = get_settings()

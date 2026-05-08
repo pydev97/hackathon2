@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.exception_handlers import register_exception_handlers
 from src.api.middleware.request_id import RequestIDMiddleware
-from src.api.routes import auth, health
+from src.api.routes import auth, health, kitchen, menus, orders, reports
 from src.core.config import get_settings
 from src.core.lifespan import lifespan
 from src.core.logging import setup_logging
@@ -36,3 +36,7 @@ register_exception_handlers(app)
 # Routes
 app.include_router(health.router, tags=["health"])
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
+app.include_router(menus.router, prefix="/api/v1/menus", tags=["menus"])
+app.include_router(orders.router, prefix="/api/v1/orders", tags=["orders"])
+app.include_router(kitchen.router, prefix="/api/v1/kitchen", tags=["kitchen"])
+app.include_router(reports.router, prefix="/api/v1/reports", tags=["reports"])

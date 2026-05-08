@@ -1,4 +1,4 @@
-"""Authentication service: business logic for register/login/refresh."""
+﻿"""Authentication service: business logic for register/login/refresh."""
 from datetime import datetime, timedelta, UTC
 from uuid import UUID, uuid4
 
@@ -50,11 +50,16 @@ class AuthService:
             id=user_id,
             email=request.email,
             password_hash=password_hash,
-            role="user",
+            role="employee",
         )
 
         tokens = await self._issue_tokens(user.id, user.role)
-        return AuthResponse(user=UserResponse(**user.model_dump()), tokens=tokens)
+        return AuthResponse(
+            user=UserResponse(
+                id=user.id, email=user.email, role=user.role, created_at=user.created_at
+            ),
+            tokens=tokens,
+        )
 
     async def login(self, request: LoginRequest) -> AuthResponse:
         user = await self.user_repo.get_by_email(request.email)
@@ -71,7 +76,12 @@ class AuthService:
             raise UserInactiveError("Account is inactive")
 
         tokens = await self._issue_tokens(user.id, user.role)
-        return AuthResponse(user=UserResponse(**user.model_dump()), tokens=tokens)
+        return AuthResponse(
+            user=UserResponse(
+                id=user.id, email=user.email, role=user.role, created_at=user.created_at
+            ),
+            tokens=tokens,
+        )
 
     async def refresh(self, refresh_token: str) -> TokenPair:
         token_hash = jwt_utils.hash_token(refresh_token)
@@ -80,7 +90,6 @@ class AuthService:
         if not record or record.revoked_at or record.expires_at < datetime.now(UTC):
             raise InvalidTokenError("Refresh token is invalid or expired")
 
-        # Rotation: revoke old, issue new
         await self.token_repo.revoke(record.id)
         user = await self.user_repo.get(record.user_id)
         if not user or not user.is_active:

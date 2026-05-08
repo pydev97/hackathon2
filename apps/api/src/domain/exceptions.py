@@ -59,3 +59,57 @@ class UserNotFoundError(NotFoundError):
 
 class UserInactiveError(ForbiddenError):
     code = "USER_INACTIVE"
+
+
+# Menu-specific
+class MenuNotFoundError(NotFoundError):
+    code = "MENU_NOT_FOUND"
+
+
+class NoMenuTodayError(NotFoundError):
+    code = "NO_MENU_TODAY"
+
+
+class MenuDateExistsError(ConflictError):
+    code = "MENU_DATE_EXISTS"
+
+
+class MenuLockedError(BusinessRuleError):
+    code = "MENU_LOCKED"
+
+
+class MenuItemNotFoundError(NotFoundError):
+    code = "MENU_ITEM_NOT_FOUND"
+
+
+class AvailableCountBelowOrdersError(BusinessRuleError):
+    code = "AVAILABLE_COUNT_BELOW_ORDERS"
+
+
+# Order-specific
+class OrderNotFoundError(NotFoundError):
+    code = "ORDER_NOT_FOUND"
+
+
+class AlreadyOrderedError(ConflictError):
+    code = "ALREADY_ORDERED"
+
+
+class ItemSoldOutError(ConflictError):
+    code = "ITEM_SOLD_OUT"
+
+
+class ItemNotInMenuError(BusinessRuleError):
+    code = "ITEM_NOT_IN_MENU"
+
+
+class DuplicateItemsError(ValidationError):
+    code = "DUPLICATE_ITEMS"
+
+
+class OrderAlreadyCancelledError(BusinessRuleError):
+    code = "ORDER_ALREADY_CANCELLED"
+
+
+class MenuLockedCannotCancelError(BusinessRuleError):
+    code = "MENU_LOCKED_CANNOT_CANCEL"

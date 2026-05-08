@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run:*)",
+      "Bash(pnpm build:*)",
+      "Bash(taskkill //F //PID 20052)",
+      "Bash(pkill -f \"uvicorn\")",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(docker compose:*)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s -o /dev/null -w \"HTTP:%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"docker-test@test.com\",\"password\":\"password123\"}')",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/register -H 'Content-Type: application/json' -d '{\"email\":\"admin@meal.com\",\"password\":\"admin123\"}')",
+      "Bash(docker exec:*)",
+      "Bash(curl:*)"
+    ]
+  }
+}

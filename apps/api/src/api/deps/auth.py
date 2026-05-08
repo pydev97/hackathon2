@@ -47,3 +47,21 @@ async def require_admin(user: CurrentUser) -> User:
 
 
 AdminUser = Annotated[User, Depends(require_admin)]
+
+
+async def require_employee(user: CurrentUser) -> User:
+    if user.role != "employee":
+        raise ForbiddenError("Employee access required")
+    return user
+
+
+EmployeeUser = Annotated[User, Depends(require_employee)]
+
+
+async def require_kitchen(user: CurrentUser) -> User:
+    if user.role != "kitchen":
+        raise ForbiddenError("Kitchen access required")
+    return user
+
+
+KitchenUser = Annotated[User, Depends(require_kitchen)]
